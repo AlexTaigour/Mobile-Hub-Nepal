@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile Hub Nepal — Phones, Accessories & Repair in Janakpur</title>
+<meta name="description" content="Mobile Hub Nepal, Janakpur — new and used phones, accessories, current offers and expert mobile repair. Demo website. All prices shown are SAMPLE prices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   MOBILE HUB NEPAL — demo website
+   Design system: ui-ux-pro-max "Hero + Features + CTA"
+   Style: Minimalism & Swiss Style
+   Lesson 1 (design-reference.md): ONE primary colour in 10 shades
+   + ONE neutral scale, all as CSS tokens. Strict two-colour system
+   (Lesson 6): green primary, pink accent spent sparingly.
+   ============================================================ */
+:root{
+  /* Primary — green, 10 shades, 500 = base */
+  --primary-50:#f0fdf4; --primary-100:#dcfce7; --primary-200:#bbf7d0;
+  --primary-300:#86efac; --primary-400:#4ade80; --primary-500:#22c55e;
+  --primary-600:#16a34a; --primary-700:#15803d; --primary-800:#166534;
+  --primary-900:#14532d;
+  /* Neutral scale — 10 greys */
+  --neutral-50:#f8fafc; --neutral-100:#f1f5f9; --neutral-200:#e2e8f0;
+  --neutral-300:#cbd5e1; --neutral-400:#94a3b8; --neutral-500:#64748b;
+  --neutral-600:#475569; --neutral-700:#334155; --neutral-800:#1e293b;
+  --neutral-900:#0f172a;
+  /* Semantic */
+  --success-100:#dcfce7; --success-500:#16a34a; --success-700:#15803d;
+  --warning-100:#fef3c7; --warning-500:#f59e0b; --warning-700:#b45309;
+  --error-100:#fee2e2;   --error-500:#dc2626;   --error-700:#b91c1c;
+  /* Accent — spent sparingly (offer badges, one highlight word) */
+  --accent-500:#ec4899; --accent-700:#be185d;
+  /* Roles */
+  --color-bg:var(--primary-50);
+  --color-surface:#ffffff;
+  --color-text:var(--neutral-900);
+  --color-text-strong:var(--primary-900);
+  --color-muted:var(--neutral-600);
+  --color-border:var(--neutral-200);
+  --color-cta:var(--primary-700);
+  --color-cta-hover:var(--primary-800);
+  --color-on-cta:#ffffff;
+  --radius:14px;
+  --shadow:0 2px 10px rgba(15,23,42,.07);
+  --shadow-lg:0 14px 34px rgba(15,23,42,.12);
+  --font-display:"Outfit","Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--color-bg);color:var(--color-text);line-height:1.6;font-size:16px}
+img,svg{display:block;max-width:100%}
+a{color:var(--primary-700)}
+:focus-visible{outline:3px solid var(--primary-600);outline-offset:3px;border-radius:4px}
+.container{width:min(1120px,92%);margin:0 auto}
+h1,h2,h3{font-family:var(--font-display);color:var(--color-text-strong);line-height:1.12;letter-spacing:-.01em}
+.eyebrow{font-family:var(--font-display);font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-700)}
+.section{padding:64px 0}
+.section-head{max-width:640px;margin-bottom:32px}
+.section-head h2{font-size:clamp(1.7rem,4.5vw,2.4rem);margin:10px 0 10px}
+.section-head p{color:var(--color-muted)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-family:var(--font-display);font-weight:700;font-size:1rem;text-decoration:none;cursor:pointer;border:2px solid transparent;transition:background .2s ease,transform .2s ease,box-shadow .2s ease}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-primary{background:var(--color-cta);color:var(--color-on-cta);box-shadow:0 6px 18px rgba(21,128,61,.28)}
+.btn-primary:hover{background:var(--color-cta-hover);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--primary-700);border-color:var(--primary-700)}
+.btn-ghost:hover{background:var(--primary-100)}
+.btn .icon-pad{margin-left:-4px}
+
+/* ---------- Demo notice ---------- */
+.demo-bar{background:var(--warning-100);color:var(--warning-700);font-size:.86rem;font-weight:600;text-align:center;padding:9px 16px}
+.demo-bar strong{font-weight:700}
+
+/* ---------- Header ---------- */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--color-border)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.wordmark{font-family:var(--font-display);font-weight:800;font-size:1.35rem;letter-spacing:-.02em;color:var(--primary-900);text-decoration:none;line-height:1;white-space:nowrap}
+.wordmark .hub-o{display:inline-block;width:.82em;height:.82em;border:3px solid var(--primary-700);border-radius:.2em;vertical-align:-.08em;position:relative;margin:0 .02em}
+.wordmark .hub-o::after{content:"";position:absolute;left:50%;bottom:1px;transform:translateX(-50%);width:34%;height:2px;background:var(--primary-700);border-radius:2px}
+.wordmark small{display:block;font-size:.62rem;font-weight:700;letter-spacing:.34em;color:var(--primary-700);margin-top:3px}
+.main-nav{display:flex;gap:4px}
+.main-nav a{font-family:var(--font-display);font-weight:600;font-size:.95rem;color:var(--neutral-700);text-decoration:none;padding:8px 12px;border-radius:8px}
+.main-nav a:hover{background:var(--primary-100);color:var(--primary-800)}
+.header-cta{padding:10px 18px;font-size:.95rem}
+.nav-toggle{display:none;background:none;border:1px solid var(--color-border);border-radius:10px;padding:9px 11px;cursor:pointer;color:var(--primary-900)}
+.nav-toggle svg{width:22px;height:22px}
+
+/* ---------- Hero: ONE focal point (Lesson 6) ---------- */
+.hero{padding:64px 0 56px;background:linear-gradient(180deg,var(--primary-50) 0%,#ffffff 100%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,6vw,3.6rem);font-weight:800;margin:14px 0 16px}
+.hero h1 .accent-word{color:var(--accent-700);font-style:italic}
+.hero .lead{font-size:1.13rem;color:var(--color-muted);max-width:34rem;margin-bottom:8px}
+.hero .lead strong{color:var(--primary-800)}
+.hero-price{font-family:var(--font-display);font-size:1.15rem;font-weight:700;color:var(--primary-900);margin-bottom:24px}
+.hero-price span{color:var(--primary-700)}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.hero-trust{display:flex;gap:28px;flex-wrap:wrap}
+.trust-item{display:flex;flex-direction:column}
+.trust-item b{font-family:var(--font-display);font-size:1.5rem;color:var(--primary-900);line-height:1.1}
+.trust-item span{font-size:.86rem;color:var(--color-muted)}
+/* Hero visual: one big CSS/SVG phone — the story, not decoration */
+.hero-visual{display:flex;justify-content:center}
+.phone-art{width:min(320px,80vw);filter:drop-shadow(0 24px 32px rgba(15,23,42,.18))}
+.phone-art .screen-glow{animation:glow 4s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.85}50%{opacity:1}}
+.hero-badge{position:absolute;top:18px;right:6px;background:var(--accent-500);color:#fff;font-family:var(--font-display);font-weight:700;font-size:.85rem;padding:7px 13px;border-radius:999px;box-shadow:0 6px 16px rgba(236,72,153,.4);transform:rotate(4deg)}
+.phone-wrap{position:relative}
+
+/* ---------- Value props ---------- */
+.props{background:#fff;border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border)}
+.props-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.prop{padding:22px;border:1px solid var(--color-border);border-radius:var(--radius);background:var(--neutral-50)}
+.prop .icon-badge{width:48px;height:48px;border-radius:12px;background:var(--primary-100);color:var(--primary-700);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.prop .icon-badge svg{width:24px;height:24px}
+.prop h3{font-size:1.08rem;margin-bottom:6px}
+.prop p{font-size:.94rem;color:var(--color-muted)}
+
+/* ---------- Product cards ---------- */
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.card-visual{height:168px;display:flex;align-items:center;justify-content:center;position:relative}
+.card-visual svg{width:96px;height:96px}
+.card-visual.v-green{background:linear-gradient(135deg,var(--primary-100),var(--primary-200))}
+.card-visual.v-pink{background:linear-gradient(135deg,#fce7f3,#fbcfe8)}
+.card-visual.v-neutral{background:linear-gradient(135deg,var(--neutral-100),var(--neutral-200))}
+.card-tag{position:absolute;top:12px;left:12px;background:var(--accent-500);color:#fff;font-family:var(--font-display);font-weight:700;font-size:.76rem;padding:4px 10px;border-radius:999px}
+.card-tag.green{background:var(--primary-700)}
+.card-body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-body h3{font-size:1.15rem}
+.card-body .spec{font-size:.9rem;color:var(--color-muted)}
+.card-price-row{display:flex;align-items:baseline;gap:10px;margin-top:auto;padding-top:8px}
+.price{font-family:var(--font-display);font-size:1.35rem;font-weight:800;color:var(--primary-900)}
+.price-old{font-size:.95rem;color:var(--neutral-500);text-decoration:line-through}
+.sample-note{font-size:.78rem;color:var(--neutral-500)}
+.card .btn{margin-top:12px;justify-content:center;padding:11px 18px;font-size:.95rem}
+
+/* ---------- Offers ---------- */
+.offers{background:var(--primary-900);color:#fff}
+.offers .eyebrow{color:var(--primary-300)}
+.offers h2{color:#fff}
+.offers .section-head p{color:var(--primary-100)}
+.offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.offer-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:26px}
+.offer-card .offer-pct{font-family:var(--font-display);font-size:2.4rem;font-weight:800;color:var(--accent-500);line-height:1}
+.offer-card h3{color:#fff;font-size:1.2rem;margin:12px 0 6px}
+.offer-card p{color:var(--primary-100);font-size:.95rem}
+.offer-card .offer-code{margin-top:16px;display:inline-block;font-family:var(--font-display);font-weight:700;font-size:.85rem;letter-spacing:.08em;background:#fff;color:var(--primary-900);padding:6px 12px;border-radius:8px}
+.offers .sample-note{color:var(--primary-200);margin-top:22px}
+
+/* ---------- Repair ---------- */
+.repair-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.repair-list{list-style:none;display:flex;flex-direction:column;gap:0;margin-top:8px}
+.repair-list li{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--color-border)}
+.repair-list li:last-child{border-bottom:0}
+.repair-list .step-num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--primary-700);color:#fff;font-family:var(--font-display);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.repair-list h3{font-size:1.08rem;margin-bottom:3px}
+.repair-list p{font-size:.94rem;color:var(--color-muted)}
+.repair-card{background:#fff;border:1px solid var(--color-border);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;position:sticky;top:92px}
+.repair-card h3{font-size:1.25rem;margin-bottom:14px}
+.price-table{width:100%;border-collapse:collapse;font-size:.96rem}
+.price-table th,.price-table td{padding:11px 4px;border-bottom:1px solid var(--color-border);text-align:left}
+.price-table th{font-family:var(--font-display);color:var(--neutral-600);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+.price-table td:last-child,.price-table th:last-child{text-align:right;font-weight:700;color:var(--primary-900);white-space:nowrap}
+.price-table tr:last-child td{border-bottom:0}
+.repair-card .sample-note{margin-top:12px}
+
+/* ---------- How it works ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:step}
+.step{border-top:3px solid var(--primary-700);padding-top:18px}
+.step b{font-family:var(--font-display);font-size:2rem;color:var(--primary-300);line-height:1}
+.step h3{font-size:1.08rem;margin:10px 0 6px}
+.step p{font-size:.94rem;color:var(--color-muted)}
+
+/* ---------- Form ---------- */
+.form-section{background:#fff;border-top:1px solid var(--color-border)}
+.form-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.contact-list{list-style:none;display:flex;flex-direction:column;gap:18px;margin-top:20px}
+.contact-list li{display:flex;gap:14px;align-items:flex-start}
+.contact-list .icon-badge{flex:none;width:44px;height:44px;border-radius:12px;background:var(--primary-100);color:var(--primary-700);display:flex;align-items:center;justify-content:center}
+.contact-list .icon-badge svg{width:22px;height:22px}
+.contact-list b{display:block;font-family:var(--font-display);color:var(--primary-900)}
+.contact-list span{color:var(--color-muted);font-size:.95rem}
+.hours{margin-top:26px;background:var(--neutral-50);border:1px solid var(--color-border);border-radius:var(--radius);padding:18px 20px;font-size:.95rem}
+.hours b{font-family:var(--font-display);color:var(--primary-900)}
+.hours dl{display:grid;grid-template-columns:1fr auto;gap:4px 16px;margin-top:8px}
+.hours dt{color:var(--color-muted)}
+.hours dd{font-weight:600;color:var(--primary-900)}
+form{background:var(--neutral-50);border:1px solid var(--color-border);border-radius:var(--radius);padding:28px}
+form h3{font-size:1.25rem;margin-bottom:4px}
+form .form-sub{font-size:.94rem;color:var(--color-muted);margin-bottom:20px}
+.field{margin-bottom:16px}
+.field label{display:block;font-family:var(--font-display);font-weight:600;font-size:.92rem;margin-bottom:6px;color:var(--primary-900)}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1.5px solid var(--neutral-300);border-radius:10px;font:inherit;font-size:1rem;background:#fff;color:var(--color-text)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary-600);outline:3px solid var(--primary-200)}
+.field textarea{min-height:110px;resize:vertical}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field .hint{font-size:.82rem;color:var(--color-muted);margin-top:5px}
+.form-msg{display:none;margin-top:16px;padding:14px 16px;border-radius:10px;background:var(--success-100);color:var(--success-700);font-weight:600}
+.form-msg.show{display:block}
+form .btn{width:100%;justify-content:center}
+
+/* ---------- Footer ---------- */
+.site-footer{background:var(--neutral-900);color:var(--neutral-300);padding:48px 0 28px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+.site-footer .wordmark{color:#fff}
+.site-footer .wordmark small{color:var(--primary-400)}
+.site-footer p{font-size:.94rem;margin-top:12px;max-width:26rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:14px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:9px}
+.footer-links a{color:var(--neutral-300);text-decoration:none;font-size:.95rem}
+.footer-links a:hover{color:#fff;text-decoration:underline}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:36px;padding-top:20px;font-size:.85rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.footer-bottom a{color:var(--neutral-300)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  .props-grid{grid-template-columns:repeat(2,1fr)}
+  .cards-grid,.offer-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{gap:32px}
+}
+@media (max-width:768px){
+  .section{padding:48px 0}
+  .main-nav{position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:10px 4%;border-bottom:1px solid var(--color-border);display:none;box-shadow:var(--shadow-lg)}
+  .main-nav.open{display:flex}
+  .main-nav a{padding:12px}
+  .nav-toggle{display:block}
+  .header-cta{display:none}
+  .hero{padding:44px 0}
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .hero-visual{order:-1}
+  .phone-art{width:min(240px,64vw)}
+  .repair-grid,.form-grid{grid-template-columns:1fr;gap:32px}
+  .repair-card{position:static}
+  .footer-grid{grid-template-columns:1fr;gap:28px}
+}
+@media (max-width:560px){
+  .cards-grid,.offer-grid,.props-grid,.steps{grid-template-columns:1fr}
+  .field-row{grid-template-columns:1fr}
+  .hero-actions .btn{flex:1;justify-content:center}
+  .hero-trust{gap:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Demo website — this is a <strong>sample site</strong> for a fictional shop. All prices are <strong>SAMPLE prices</strong>, not real prices.</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="wordmark" href="#top" aria-label="Mobile Hub Nepal — home">M<span aria-hidden="true">O</span>BILE H<span class="hub-o" aria-hidden="true"></span>B<small>NEPAL &middot; JANAKPUR</small></a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#phones">Phones</a>
+      <a href="#accessories">Accessories</a>
+      <a href="#offers">Offers</a>
+      <a href="#repair">Repair</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary header-cta" href="#enquiry">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+      Enquire now
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO — one focal point: headline = the real offer -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Mobile &amp; electronics shop &middot; Janakpur</p>
+        <h1>Your next phone, from <span class="accent-word">NPR&nbsp;14,999</span> — with free setup.</h1>
+        <p class="lead">New and used phones, genuine accessories and same-day repair — all under one roof in Janakpur. <strong>Every phone is checked, tested and covered by our in-shop warranty.</strong></p>
+        <p class="hero-price">Budget phones from <span>NPR 14,999 (SAMPLE)</span> &middot; Flagships from <span>NPR 89,999 (SAMPLE)</span></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#phones">
+            <svg class="icon-pad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+            Browse phones
+          </a>
+          <a class="btn btn-ghost" href="#repair">Book a repair</a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-item"><b>500+</b><span>phones sold (sample figure)</span></div>
+          <div class="trust-item"><b>30 min</b><span>average screen repair</span></div>
+          <div class="trust-item"><b>6 months</b><span>in-shop warranty</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="phone-wrap">
+          <span class="hero-badge">Free setup today</span>
+          <!-- One big SVG phone visual — the hero's focal point -->
+          <svg class="phone-art" viewBox="0 0 320 400" role="img" aria-label="Illustration of a smartphone with a green screen showing the Mobile Hub Nepal home screen">
+            <defs>
+              <linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#15803d"/>
+              </linearGradient>
+              <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#1e293b"/><stop offset=".5" stop-color="#0f172a"/><stop offset="1" stop-color="#334155"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="160" cy="382" rx="110" ry="12" fill="#0f172a" opacity=".12"/>
+            <rect x="72" y="14" width="176" height="360" rx="30" fill="url(#bodyGrad)"/>
+            <rect class="screen-glow" x="84" y="28" width="152" height="332" rx="22" fill="url(#screenGrad)"/>
+            <rect x="138" y="36" width="44" height="7" rx="3.5" fill="#0f172a" opacity=".55"/>
+            <text x="160" y="96" text-anchor="middle" font-family="Outfit, sans-serif" font-size="21" font-weight="800" fill="#ffffff">MOBILE HUB</text>
+            <text x="160" y="118" text-anchor="middle" font-family="Outfit, sans-serif" font-size="11" font-weight="600" letter-spacing="3" fill="#dcfce7">NEPAL &middot; JANAKPUR</text>
+            <rect x="104" y="140" width="112" height="44" rx="12" fill="#ffffff" opacity=".94"/>
+            <text x="160" y="159" text-anchor="middle" font-family="Outfit, sans-serif" font-size="11" font-weight="600" fill="#475569">TODAY'S OFFER</text>
+            <text x="160" y="177" text-anchor="middle" font-family="Outfit, sans-serif" font-size="15" font-weight="800" fill="#15803d">Up to 15% off</text>
+            <g fill="#ffffff">
+              <rect x="104" y="200" width="52" height="52" rx="12" opacity=".92"/>
+              <rect x="164" y="200" width="52" height="52" rx="12" opacity=".92"/>
+              <rect x="104" y="260" width="52" height="52" rx="12" opacity=".92"/>
+              <rect x="164" y="260" width="52" height="52" rx="12" opacity=".92"/>
+            </g>
+            <g fill="#15803d" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="122" y="214" width="16" height="24" rx="2" fill="none"/><path d="M127 242h6" fill="none"/>
+              <path d="M190 216v20M182 224h16" fill="none"/>
+              <circle cx="130" cy="278" r="10" fill="none"/><path d="M130 272v12M124 278h12" fill="none"/>
+              <path d="M176 286l16-16M192 286l-16-16" fill="none"/>
+            </g>
+            <rect x="140" y="330" width="40" height="6" rx="3" fill="#ffffff" opacity=".85"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUE PROPS -->
+  <section class="props section" aria-label="Why shop with us">
+    <div class="container props-grid">
+      <div class="prop">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Genuine, tested phones</h3>
+        <p>Every phone is checked on 20+ points before it goes on sale. No surprises after you pay.</p>
+      </div>
+      <div class="prop">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></div>
+        <h3>Same-day repair</h3>
+        <p>Screen, battery and charging-port fixes done in-shop, usually while you wait.</p>
+      </div>
+      <div class="prop">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 6.5c0-1.9-2.2-3.5-5-3.5S7 4.6 7 6.5 9.2 10 12 10s5 1.6 5 3.5-2.2 3.5-5 3.5-5-1.6-5-3.5"/></svg></div>
+        <h3>Fair, clear prices</h3>
+        <p>The price on the tag is the price you pay. No hidden charges, no pressure.</p>
+      </div>
+      <div class="prop">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></div>
+        <h3>Easy exchange</h3>
+        <p>Bring your old phone and get a fair exchange value on your next one.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHONES -->
+  <section class="section" id="phones">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Phones</p>
+        <h2>Popular phones, honest prices</h2>
+        <p>Sample models and sample prices to show what the shop carries. Real stock and prices change daily — ask us on WhatsApp or in store.</p>
+      </div>
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-visual v-green">
+            <span class="card-tag">Best seller</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>
+          </div>
+          <div class="card-body">
+            <h3>Galaxy A55 5G</h3>
+            <p class="spec">8 GB RAM &middot; 128 GB storage &middot; 50 MP camera &middot; 5,000 mAh battery</p>
+            <div class="card-price-row"><span class="price">NPR 49,999</span><span class="price-old">NPR 54,999</span></div>
+            <p class="sample-note">SAMPLE price — includes free setup and tempered glass.</p>
+            <a class="btn btn-primary" href="#enquiry" data-product="Galaxy A55 5G">Enquire about this phone</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-visual v-pink">
+            <span class="card-tag">New arrival</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#be185d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><circle cx="12" cy="7" r="2.5"/><path d="M9.5 13.5h5l-1 5h-3l-1-5z"/></svg>
+          </div>
+          <div class="card-body">
+            <h3>Redmi Note 13 Pro</h3>
+            <p class="spec">8 GB RAM &middot; 256 GB storage &middot; 200 MP camera &middot; 67 W fast charging</p>
+            <div class="card-price-row"><span class="price">NPR 34,999</span><span class="price-old">NPR 37,999</span></div>
+            <p class="sample-note">SAMPLE price — includes free case and screen guard.</p>
+            <a class="btn btn-primary" href="#enquiry" data-product="Redmi Note 13 Pro">Enquire about this phone</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-visual v-neutral">
+            <span class="card-tag green">Budget pick</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/><path d="M10 6h4"/></svg>
+          </div>
+          <div class="card-body">
+            <h3>Samsung Galaxy M14</h3>
+            <p class="spec">6 GB RAM &middot; 128 GB storage &middot; 6,000 mAh battery &middot; 50 MP camera</p>
+            <div class="card-price-row"><span class="price">NPR 19,999</span><span class="price-old">NPR 21,999</span></div>
+            <p class="sample-note">SAMPLE price — great value for everyday use.</p>
+            <a class="btn btn-primary" href="#enquiry" data-product="Samsung Galaxy M14">Enquire about this phone</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-visual v-green">
+            <span class="card-tag">Flagship</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 18.5h.01"/><circle cx="12" cy="8" r="3"/></svg>
+          </div>
+          <div class="card-body">
+            <h3>iPhone 15</h3>
+            <p class="spec">128 GB storage &middot; 48 MP camera &middot; USB-C &middot; Dynamic Island</p>
+            <div class="card-price-row"><span class="price">NPR 1,24,999</span><span class="price-old">NPR 1,34,999</span></div>
+            <p class="sample-note">SAMPLE price — box, cable and 6-month warranty included.</p>
+            <a class="btn btn-primary" href="#enquiry" data-product="iPhone 15">Enquire about this phone</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-visual v-pink">
+            <span class="card-tag">Great camera</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#be185d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><circle cx="12" cy="9" r="2.8"/><path d="M9 15.5h6"/></svg>
+          </div>
+          <div class="card-body">
+            <h3>Pixel 8a</h3>
+            <p class="spec">8 GB RAM &middot; 128 GB storage &middot; Best-in-class AI camera &middot; 7 years of updates</p>
+            <div class="card-price-row"><span class="price">NPR 64,999</span><span class="price-old">NPR 69,999</span></div>
+            <p class="sample-note">SAMPLE price — includes free data transfer from your old phone.</p>
+            <a class="btn btn-primary" href="#enquiry" data-product="Pixel 8a">Enquire about this phone</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-visual v-neutral">
+            <span class="card-tag green">Under NPR 15,000</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/><path d="M9 6.5h6"/></svg>
+          </div>
+          <div class="card-body">
+            <h3>Redmi 13C</h3>
+            <p class="spec">4 GB RAM &middot; 128 GB storage &middot; 5,000 mAh battery &middot; 50 MP camera</p>
+            <div class="card-price-row"><span class="price">NPR 14,999</span><span class="price-old">NPR 16,499</span></div>
+            <p class="sample-note">SAMPLE price — our most affordable new phone.</p>
+            <a class="btn btn-primary" href="#enquiry" data-product="Redmi 13C">Enquire about this phone</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCESSORIES -->
+  <section class="section" id="accessories" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Accessories</p>
+        <h2>Everything your phone needs</h2>
+        <p>Genuine accessories, tested before sale. All prices below are SAMPLE prices.</p>
+      </div>
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-visual v-green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          </div>
+          <div class="card-body">
+            <h3>Wireless Earbuds</h3>
+            <p class="spec">Bluetooth 5.3 &middot; 30-hour case battery &middot; Clear calls</p>
+            <div class="card-price-row"><span class="price">NPR 2,499</span><span class="price-old">NPR 3,299</span></div>
+            <p class="sample-note">SAMPLE price.</p>
+            <a class="btn btn-ghost" href="#enquiry" data-product="Wireless Earbuds">Enquire</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-visual v-neutral">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 11v2M10 11v2M18 10.5h.01"/></svg>
+          </div>
+          <div class="card-body">
+            <h3>20,000 mAh Power Bank</h3>
+            <p class="spec">22.5 W fast charging &middot; Two USB ports &middot; LED display</p>
+            <div class="card-price-row"><span class="price">NPR 3,999</span><span class="price-old">NPR 4,999</span></div>
+            <p class="sample-note">SAMPLE price.</p>
+            <a class="btn btn-ghost" href="#enquiry" data-product="20,000 mAh Power Bank">Enquire</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-visual v-pink">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#be185d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="#be185d"/><path d="M12 2a15 15 0 0 1 9.9 3.7M2.1 5.7A15 15 0 0 1 12 2"/></svg>
+          </div>
+          <div class="card-body">
+            <h3>Smartwatch</h3>
+            <p class="spec">AMOLED display &middot; Bluetooth calling &middot; Health tracking</p>
+            <div class="card-price-row"><span class="price">NPR 5,499</span><span class="price-old">NPR 6,999</span></div>
+            <p class="sample-note">SAMPLE price.</p>
+            <a class="btn btn-ghost" href="#enquiry" data-product="Smartwatch">Enquire</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-visual v-neutral">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 12.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
+          </div>
+          <div class="card-body">
+            <h3>25 W Fast Charger</h3>
+            <p class="spec">Type-C &middot; Overcharge protection &middot; 1 m cable included</p>
+            <div class="card-price-row"><span class="price">NPR 1,299</span><span class="price-old">NPR 1,699</span></div>
+            <p class="sample-note">SAMPLE price.</p>
+            <a class="btn btn-ghost" href="#enquiry" data-product="25 W Fast Charger">Enquire</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-visual v-green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.2-2.6 5.6-.9.9-1.4 1.7-1.4 2.9H9c0-1.2-.5-2-1.4-2.9C6.2 13.2 5 11.4 5 9a7 7 0 0 1 7-7z"/><path d="M9 21h6"/></svg>
+          </div>
+          <div class="card-body">
+            <h3>Phone Case + Glass Combo</h3>
+            <p class="spec">Shock-proof case &middot; 9H tempered glass &middot; Free fitting in store</p>
+            <div class="card-price-row"><span class="price">NPR 799</span><span class="price-old">NPR 1,199</span></div>
+            <p class="sample-note">SAMPLE price.</p>
+            <a class="btn btn-ghost" href="#enquiry" data-product="Phone Case + Glass Combo">Enquire</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-visual v-pink">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#be185d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 21h8"/><rect x="4" y="7" width="16" height="10" rx="2"/></svg>
+          </div>
+          <div class="card-body">
+            <h3>Bluetooth Speaker</h3>
+            <p class="spec">12-hour playtime &middot; Water resistant &middot; Deep bass</p>
+            <div class="card-price-row"><span class="price">NPR 2,999</span><span class="price-old">NPR 3,999</span></div>
+            <p class="sample-note">SAMPLE price.</p>
+            <a class="btn btn-ghost" href="#enquiry" data-product="Bluetooth Speaker">Enquire</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFERS -->
+  <section class="offers section" id="offers">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Current offers</p>
+        <h2>Deals worth coming in for</h2>
+        <p>Offers change every month. Show the code in store or mention it in your enquiry.</p>
+      </div>
+      <div class="offer-grid">
+        <div class="offer-card">
+          <p class="offer-pct">15% off</p>
+          <h3>All accessories</h3>
+          <p>Every case, charger, earbud and speaker in store — this month only.</p>
+          <span class="offer-code">HUB15</span>
+        </div>
+        <div class="offer-card">
+          <p class="offer-pct">Free glass</p>
+          <h3>With any new phone</h3>
+          <p>Buy any new phone and get a tempered glass fitted free, plus free data transfer.</p>
+          <span class="offer-code">FREEGLASS</span>
+        </div>
+        <div class="offer-card">
+          <p class="offer-pct">NPR 2,000</p>
+          <h3>Exchange bonus</h3>
+          <p>Extra NPR 2,000 (SAMPLE value) on top of your old phone's exchange value.</p>
+          <span class="offer-code">EXCHANGE2K</span>
+        </div>
+      </div>
+      <p class="sample-note">All offers and discount values shown are SAMPLE offers for this demo site.</p>
+    </div>
+  </section>
+
+  <!-- REPAIR -->
+  <section class="section" id="repair">
+    <div class="container repair-grid">
+      <div>
+        <p class="eyebrow">Repair service</p>
+        <h2 style="font-size:clamp(1.7rem,4.5vw,2.4rem);margin:10px 0 10px">Fixed today, back in your hand</h2>
+        <p style="color:var(--color-muted)">Most repairs are done in our own workshop while you wait. If a part needs ordering, we tell you the real time and price before we start — no surprises.</p>
+        <ol class="repair-list">
+          <li>
+            <span class="step-num">1</span>
+            <div><h3>Free check-up</h3><p>Bring the phone in — we diagnose the problem and quote the price, free.</p></div>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <div><h3>You approve the price</h3><p>We only start after you agree. The quoted price is the price you pay.</p></div>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <div><h3>Repaired &amp; tested</h3><p>We repair, test every function, and hand it back with a 90-day repair warranty.</p></div>
+          </li>
+        </ol>
+      </div>
+      <div class="repair-card">
+        <h3>Repair price guide</h3>
+        <table class="price-table">
+          <thead><tr><th>Repair</th><th>From (SAMPLE)</th></tr></thead>
+          <tbody>
+            <tr><td>Screen replacement</td><td>NPR 3,500</td></tr>
+            <tr><td>Battery replacement</td><td>NPR 1,800</td></tr>
+            <tr><td>Charging port repair</td><td>NPR 1,200</td></tr>
+            <tr><td>Water damage cleaning</td><td>NPR 1,500</td></tr>
+            <tr><td>Software / unlocking help</td><td>NPR 500</td></tr>
+          </tbody>
+        </table>
+        <p class="sample-note">SAMPLE prices — the exact price depends on your phone model. Free diagnosis in store.</p>
+        <a class="btn btn-primary" href="#enquiry" style="margin-top:18px;width:100%;justify-content:center" data-enquiry="repair">Book a repair</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Buying a phone, the easy way</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><b>01</b><h3>Pick a phone</h3><p>Browse the models above or tell us your budget — we suggest the best fit.</p></div>
+        <div class="step"><b>02</b><h3>Enquire or visit</h3><p>Send the form below or call us. We confirm stock and the real price.</p></div>
+        <div class="step"><b>03</b><h3>We set it up free</h3><p>Data transfer, accounts, screen guard — done before you leave the shop.</p></div>
+        <div class="step"><b>04</b><h3>Covered by warranty</h3><p>6 months in-shop warranty on phones, 90 days on repairs.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT + FORM -->
+  <section class="form-section section" id="contact">
+    <div class="container form-grid">
+      <div>
+        <p class="eyebrow">Visit us</p>
+        <h2 style="font-size:clamp(1.7rem,4.5vw,2.4rem);margin:10px 0 10px">Come and see the phones in person</h2>
+        <p style="color:var(--color-muted)">The best way to choose a phone is to hold it. Drop by the shop or message us first and we will keep the model ready for you.</p>
+        <ul class="contact-list">
+          <li>
+            <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div><b>Address</b><span>Main Road, Janakpur, Madhesh Province, Nepal (sample address)</span></div>
+          </li>
+          <li>
+            <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>
+            <div><b>Phone (sample)</b><span><a href="tel:98XXXXXXXX">98XXXXXXXX</a> — call or WhatsApp</span></div>
+          </li>
+          <li>
+            <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg></span>
+            <div><b>Email (sample)</b><span><a href="mailto:hello@mobilehubnepal.example">hello@mobilehubnepal.example</a></span></div>
+          </li>
+        </ul>
+        <div class="hours">
+          <b>Opening hours</b>
+          <dl>
+            <dt>Sunday – Friday</dt><dd>10:00 AM – 8:00 PM</dd>
+            <dt>Saturday</dt><dd>11:00 AM – 7:00 PM</dd>
+          </dl>
+        </div>
+      </div>
+      <form id="enquiryForm" novalidate>
+        <h3 id="enquiry">Order / repair enquiry</h3>
+        <p class="form-sub">Tell us what you need — we reply within one working day. This is a demo form; nothing is sent anywhere.</p>
+        <div class="field-row">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required placeholder="e.g. Aarav Yadav">
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="98XXXXXXXX" pattern="[0-9+ -]{10,15}">
+            <p class="hint">Sample format: 98XXXXXXXX</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="type">What do you need?</label>
+          <select id="type" name="type" required>
+            <option value="" selected>Choose one…</option>
+            <option value="buy">Buy a phone</option>
+            <option value="accessory">Buy an accessory</option>
+            <option value="repair">Repair my phone</option>
+            <option value="exchange">Exchange my old phone</option>
+            <option value="other">Something else</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="product">Phone / product (optional)</label>
+          <input id="product" name="product" type="text" placeholder="e.g. Redmi Note 13 Pro, or leave blank">
+        </div>
+        <div class="field">
+          <label for="message">Your message</label>
+          <textarea id="message" name="message" required placeholder="Tell us the model, the problem, or your budget…"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          Send enquiry
+        </button>
+        <p class="form-msg" id="formMsg" role="status">Thank you! Your enquiry has been noted (demo — nothing was sent). We would reply within one working day.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="wordmark" href="#top">M<span aria-hidden="true">O</span>BILE H<span class="hub-o" aria-hidden="true"></span>B<small>NEPAL &middot; JANAKPUR</small></a>
+        <p>Phones, accessories and expert repair in Janakpur. Fair prices, free setup, honest advice.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul class="footer-links">
+          <li><a href="#phones">Phones</a></li>
+          <li><a href="#accessories">Accessories</a></li>
+          <li><a href="#offers">Current offers</a></li>
+          <li><a href="#repair">Repair service</a></li>
+          <li><a href="#enquiry">Enquiry form</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Visit us</h3>
+        <ul class="footer-links">
+          <li>Main Road, Janakpur (sample address)</li>
+          <li><a href="tel:98XXXXXXXX">98XXXXXXXX</a> (sample number)</li>
+          <li><a href="mailto:hello@mobilehubnepal.example">hello@mobilehubnepal.example</a></li>
+          <li>Sun–Fri 10 AM–8 PM &middot; Sat 11 AM–7 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Mobile Hub Nepal — demo website. All prices, offers, address and contact details are SAMPLES.</span>
+      <span>Demo built by <a href="https://github.com/AlexTaigour" target="_blank" rel="noopener">Taigra Nexus Labs</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* Mobile nav toggle */
+  var toggle=document.getElementById("navToggle");
+  var nav=document.getElementById("mainNav");
+  toggle.addEventListener("click",function(){
+    var open=nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded",open?"true":"false");
+    toggle.setAttribute("aria-label",open?"Close menu":"Open menu");
+  });
+  nav.addEventListener("click",function(e){
+    if(e.target.tagName==="A"){nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");}
+  });
+
+  /* Prefill product + enquiry type from card buttons */
+  var productInput=document.getElementById("product");
+  var typeSelect=document.getElementById("type");
+  document.querySelectorAll("[data-product]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      productInput.value=btn.getAttribute("data-product");
+      typeSelect.value="buy";
+    });
+  });
+  document.querySelectorAll("[data-enquiry='repair']").forEach(function(btn){
+    btn.addEventListener("click",function(){typeSelect.value="repair";});
+  });
+
+  /* Demo form: validate, then show confirmation (nothing is sent) */
+  var form=document.getElementById("enquiryForm");
+  var msg=document.getElementById("formMsg");
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(!form.checkValidity()){form.reportValidity();return;}
+    msg.classList.add("show");
+    msg.scrollIntoView({behavior:"smooth",block:"nearest"});
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>
