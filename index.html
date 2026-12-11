@@ -139,7 +139,7 @@ h3{font-size:var(--fs-h3)} /* small heading step of the phi scale */
 .p-change.flat{background:rgba(148,163,184,.16);color:#cbd5e1}
 .p-change.est{background:rgba(249,168,212,.16);color:#f9a8d4}
 .price-board-foot{padding:var(--space-2) var(--space-3);border-top:1px solid rgba(255,255,255,.1);font-size:.8rem;color:#94a3b8}
-.scroll-cue{position:absolute;left:50%;bottom:var(--space-3);transform:translateX(-50%);z-index:3;color:#fff;font-family:var(--font-display);font-size:.8rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:var(--space-1);text-decoration:none}
+.scroll-cue{position:fixed;left:50%;bottom:var(--space-3);transform:translateX(-50%);z-index:3;color:#fff;font-family:var(--font-display);font-size:.8rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:var(--space-1);text-decoration:none}
 .scroll-cue svg{width:20px;height:20px;animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 
@@ -393,6 +393,7 @@ form .btn{width:100%;justify-content:center}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;filter:none;transform:none}
+  .scroll-cue{display:none}
 }
 </style>
 <noscript><style>.reveal{opacity:1!important;filter:none!important;transform:none!important}</style></noscript>
